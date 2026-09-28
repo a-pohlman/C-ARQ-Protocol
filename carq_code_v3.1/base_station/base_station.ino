@@ -11,9 +11,9 @@
 
 // Change below values during testing periods (or for debugging purposes)
 
-#define AVAILABLE_NODES 1 // N // The amount of nodes available to transmit to the base station
+#define AVAILABLE_NODES 4 // N // The amount of nodes available to transmit to the base station
 #define MAXIMUM_ATTEMPTS 3 // M // Max amount of attempts the base station can fail before moving on
-#define MAXIMUM_TEST_PACKETS 5000 // Max amount of packets to be tested before sending results // Use this in combination 
+#define MAXIMUM_TEST_PACKETS 50 // Max amount of packets to be tested before sending results // Use this in combination 
 // with the auto end feature in XSI
 #define WAIT_TIME 1000 // T // Time the Serial should theoretically wait before taking its read value, actual wait time is around this + 200ms
 #define SUCCESS_THRESHOLD 80 // p // Likelyhood that a channel could fail (if at 80, then their is an 80% chance a packet will be acknowledged)
