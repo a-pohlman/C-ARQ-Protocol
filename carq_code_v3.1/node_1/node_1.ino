@@ -2,7 +2,7 @@
 * C-ARQ Testing Code: Node 1
 * Developer: Aaron J. Pohlman
 * Beginning Modified Date: 01/28/2026
-* Last Modified Date: 04/28/2026
+* Last Modified Date: 09/28/2026
 * Version: 0.3.1
 * Description: Sending back requested packets from the base station. These nodes can also become
 * a canidate, based on the battery level, to send packets for other nodes. Thus, simulating the 
@@ -13,8 +13,8 @@
 
 // Change below values during testing periods (or for debugging purposes)
 
-#define TROJAN_DELAY 0 // t0 // Time delay to simulate an infected node with a trojan virus (ms)
-#define CHARGE_RATE 10 // alpha // charge rate of the given node
+unsigned int TROJAN_DELAY = 0; // t0 // Time delay to simulate an infected node with a trojan virus (ms) // Set later with a RNG
+#define CHARGE_RATE 0.05 // alpha // charge rate of the given node
 #define POWER_DRAINED 1 // P // amount of power drained for a given transmission
 #define SPOOFING false // Turns on or off spoofing mode
 
@@ -24,7 +24,6 @@ String baseMsg {""}; // first part of the message
 String negAckMsg {""}; // detects if a NACK flag has been sent out by base station
 
 String nodeID {"N1"}; // Sets the nodeID
-
 unsigned long lPacket {0}; // gets the time the last packet was read
 unsigned long nPacket {0}; // gets the time the current packet was read
 
@@ -47,6 +46,7 @@ void setup() {
   Serial.begin(9600); // set the baud rate to 9600 (symbols per second)
   Serial.setTimeout(5); // set the max time before moving on (5ms)
   Serial.println(">>>start_node_1"); // broadcast that node 1 has started 
+  randomSeed(analogRead(0)); // Set the random seed generator to a open analog pin on Arduino board
   if (SPOOFING) {nodeID = "NM";} // Checks to see if spoofing is enabled
 }
 
@@ -87,6 +87,7 @@ void loop() {
     currentBattery = pastBattery + ((timeDif / 1000) * CHARGE_RATE); // calculate current battery
 
     if (currentBattery > 1000 || SPOOFING == true) {currentBattery = 1000;} // check to make sure that we are not going over capacity
+    TROJAN_DELAY = random(1, 3000); // creates a random TROJAN DELAY from [1-3000]ms
     waitTime = 1000 - currentBattery + TROJAN_DELAY; // calculate the wait time for canidate status
 
     if (negAckMsg == "NACK") { // if the NACK flag is true, then:

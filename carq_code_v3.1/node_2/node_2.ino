@@ -2,7 +2,7 @@
 * C-ARQ Testing Code: Node 2
 * Developer: Aaron J. Pohlman
 * Beginning Modified Date: 01/28/2026
-* Last Modified Date: 04/28/2026
+* Last Modified Date: 09/28/2026
 * Version: 0.3.1
 * Description: Sending back requested packets from the base station. These nodes can also become
 * a canidate, based on the battery level, to send packets for other nodes. Thus, simulating the 
@@ -12,8 +12,8 @@
 
 // Change below values during testing periods (or for debugging purposes)
 
-#define TROJAN_DELAY 0 // t0 // Time delay to simulate an infected node with a trojan virus
-#define CHARGE_RATE 10 // alpha // charge rate of the given node
+unsigned int TROJAN_DELAY = 0; // t0 // Time delay to simulate an infected node with a trojan virus (ms) // Set later with a RNG
+#define CHARGE_RATE 0.05 // alpha // charge rate of the given node
 #define POWER_DRAINED 1 // P // amount of power drained for a given transmission
 
 // Values below that should NOT BE CHANGED (unless for debugging purposes)!
@@ -44,6 +44,7 @@ void setup() {
   Serial.begin(9600);
   Serial.setTimeout(5);
   Serial.println(">>>start_node_2");
+  randomSeed(analogRead(0)); // Set the random seed generator to a open analog pin on Arduino board
 }
 
 String parseMsg(String msg, unsigned int atComma) {
@@ -77,7 +78,8 @@ void loop() {
     currentBattery = pastBattery + ((timeDif / 1000) * CHARGE_RATE); 
 
     if (currentBattery > 1000) {currentBattery = 1000;} 
-    waitTime = 1000 - currentBattery + TROJAN_DELAY; 
+    TROJAN_DELAY = random(1, 3000); // creates a random TROJAN DELAY from [1-3000]ms
+    waitTime = 1000 - currentBattery + TROJAN_DELAY; // calculate the wait time for canidate status
 
     if (negAckMsg == "NACK") {
       pTime = cTime;
