@@ -11,8 +11,6 @@
 */
 
 // Change below values during testing periods (or for debugging purposes)
-
-unsigned int TROJAN_DELAY = 0; // t0 // Time delay to simulate an infected node with a trojan virus (ms) // Set later with a RNG
 #define CHARGE_RATE 0.05 // alpha // charge rate of the given node
 #define POWER_DRAINED 1 // P // amount of power drained for a given transmission
 
@@ -78,8 +76,7 @@ void loop() {
     currentBattery = pastBattery + ((timeDif / 1000) * CHARGE_RATE); 
 
     if (currentBattery > 1000) {currentBattery = 1000;} 
-    TROJAN_DELAY = random(1, 3000); // creates a random TROJAN DELAY from [1-3000]ms
-    waitTime = 1000 - currentBattery + TROJAN_DELAY; // calculate the wait time for canidate status
+    waitTime = 1000 - currentBattery; // calculate the wait time for canidate status
 
     if (negAckMsg == "NACK") {
       pTime = cTime;
