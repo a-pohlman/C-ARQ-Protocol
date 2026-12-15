@@ -14,6 +14,7 @@
 // Change below values during testing periods (or for debugging purposes)
 
 unsigned int TROJAN_DELAY = 0; // t0 // Time delay to simulate an infected node with a trojan virus (ms) // Set later with a RNG
+#define TROJAN_DELAY_RANDOM false // make trojan delay random
 #define CHARGE_RATE 0.05 // alpha // charge rate of the given node
 #define POWER_DRAINED 1 // P // amount of power drained for a given transmission
 #define SPOOFING false // Turns on or off spoofing mode
@@ -87,7 +88,7 @@ void loop() {
     currentBattery = pastBattery + ((timeDif / 1000) * CHARGE_RATE); // calculate current battery
 
     if (currentBattery > 1000 || SPOOFING == true) {currentBattery = 1000;} // check to make sure that we are not going over capacity
-    TROJAN_DELAY = random(1, 3000); // creates a random TROJAN DELAY from [1-3000]ms
+    if (TROJAN_DELAY_RANDOM) {TROJAN_DELAY = random(1, 3000);} // creates a random TROJAN DELAY from [1-3000]ms
     waitTime = 1000 - currentBattery + TROJAN_DELAY; // calculate the wait time for canidate status
 
     if (negAckMsg == "NACK") { // if the NACK flag is true, then:
